@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Review Rotator Dashboard</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="logoOnly" href="/" aria-label="Dashboard"><span></span><i></i><b></b></a>
+      <div class="side-section">Overview</div>
+      <a class="side-link active" href="/"><span>▣</span>Dashboard</a>
+      <a class="side-link" href="#current"><span>✦</span>Current Item</a>
+      <div class="side-section">Manage</div>
+      <a class="side-link" href="/admin"><span>☁</span>Admin Dashboard</a>
+      <a class="side-link" href="/admin"><span>↗</span>Excel Upload</a>
+      <div class="side-spacer"></div>
+      <button class="side-user" id="theme"><span>AD</span><em>Dark / Light</em></button>
+    </aside>
+
+    <main class="page">
+      <header class="page-top">
+        <button class="mobile-menu">☰</button>
+        <div>
+          <h1>User Dashboard</h1>
+          <p class="sub">Copy, open, and mark items done from one clean workspace.</p>
+        </div>
+        <div class="top-tools">
+          <button class="btn ghost smallBtn desktop-theme" id="theme2">Dark / Light</button>
+          <a class="admin-link" href="/admin">Admin Dashboard</a>
+        </div>
+      </header>
+
+      <section class="dashboard-grid user-grid">
+        <div class="panel progress-panel">
+          <h3>Overall Progress</h3>
+          <div class="progress-layout">
+            <div class="ring" id="overallRing" style="--p:0"><strong id="overallPct">0%</strong><span>Overall</span></div>
+            <div class="bars">
+              <label>Links <b id="linkProgressText">—</b></label><div class="bar"><span id="linkBar"></span></div>
+              <label>Texts <b id="textProgressText">—</b></label><div class="bar bluebar"><span id="textBar"></span></div>
+              <p class="small positive" id="updatedLabel">● Loading...</p>
+            </div>
+          </div>
+        </div>
+        <div class="panel today-panel">
+          <h3>Today's Progress</h3>
+          <div class="mini-ring" id="todayRing" style="--p:0"><strong id="doneToday">—</strong><span>Done Today</span></div>
+          <p class="chip greenChip">Live counter</p>
+        </div>
+        <div class="stats-quad panel">
+          <div class="mini-stat linkStat"><span>🔗</span><div><b id="totalLinks">—</b><em>Total Links</em></div></div>
+          <div class="mini-stat purpleStat"><span>↗</span><div><b id="linksRemaining">—</b><em>Links Remaining</em></div></div>
+          <div class="mini-stat orangeStat"><span>💬</span><div><b id="totalTexts">—</b><em>Total Texts</em></div></div>
+          <div class="mini-stat pinkStat"><span>▣</span><div><b id="textsRemaining">—</b><em>Texts Remaining</em></div></div>
+        </div>
+      </section>
+
+      <section class="panel current-panel" id="current">
+        <div class="card-head"><h3>✦ Current Text Suggestion</h3><span class="pill" id="readyPill">Ready</span></div>
+        <textarea id="txt" class="textarea" readonly></textarea>
+        <div class="actions modern-actions">
+          <button class="btn copy" id="copy">▣ Copy Text</button>
+          <a class="btn blue" id="open" href="#" target="_blank" rel="noopener">Open Current Link ↗</a>
+          <button class="btn ghost" id="next">Skip / Next ⏭</button>
+          <button class="btn green" id="done">Mark Done + Load Next ✓</button>
+        </div>
+        <div class="current" id="linkLabel"></div>
+        <p class="small note">ⓘ Links and text are removed from the active pool only after you click “Mark Done + Load Next”.</p>
+      </section>
+    </main>
+
+    <nav class="bottom-nav">
+      <a class="active" href="/">⌂<span>Dashboard</span></a>
+      <a href="#current">✦<span>Current</span></a>
+      <a class="plus" href="/admin">+</a>
+      <a href="/admin">◴<span>Admin</span></a>
+      <button id="themeMobile">☾<span>Mode</span></button>
+    </nav>
+  </div>
+  <script src="/app.js"></script>
+</body>
+</html>
